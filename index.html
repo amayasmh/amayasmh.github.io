@@ -128,6 +128,7 @@
   .case-top .num { font-family:var(--mono); color:var(--signal); font-size:13px; }
   .case-top h3 { font-family:var(--display); font-weight:600; font-size:21px; margin:4px 0 0; }
   .case-top .where { font-family:var(--mono); font-size:11px; color:var(--faint); border:1px solid var(--line); border-radius:20px; padding:4px 11px; white-space:nowrap; }
+  .case-top .sub { font-style:italic; font-size:15px; color:var(--muted); margin:6px 0 0; }
   .case-body { padding:20px 24px 24px; }
   .case-body .row { display:grid; grid-template-columns:92px 1fr; gap:4px 18px; padding:9px 0; border-bottom:1px dashed var(--line-soft); }
   .case-body .row:last-of-type { border-bottom:none; }
@@ -160,7 +161,10 @@
   .cert h3 { font-family:var(--display); font-weight:500; font-size:17px; margin:6px 0 4px; }
   .cert .date { font-family:var(--mono); font-size:12px; color:var(--faint); }
 
-  .contact p { color:var(--muted); max-width:54ch; }
+  .contact-grid { display:flex; gap:30px; align-items:flex-start; }
+  .contact-photo { flex:0 0 auto; width:122px; height:122px; border-radius:14px; border:1px solid var(--line); object-fit:cover; display:block; }
+  @media (max-width:560px){ .contact-grid { flex-direction:column; gap:20px; } }
+  .contact p { color:var(--muted); max-width:54ch; margin-top:0; }
   .contact .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
   .contact .links a { font-family:var(--mono); font-size:14px; border:1px solid var(--line); border-radius:8px; padding:11px 18px; color:var(--ink); }
   .contact .links a:hover { border-color:var(--data); text-decoration:none; }
@@ -343,11 +347,11 @@
 
     <article class="case">
       <div class="case-top">
-        <div><span class="num">C.01</span><h3 data-i18n="case1Title">Agent de diagnostic autonome sur un pipeline critique</h3></div>
-        <span class="where">Agence 79 · MCP</span>
+        <div><span class="num">C.01</span><h3 data-i18n="case1Title">Agent de diagnostic autonome sur un pipeline critique</h3><p class="sub" data-i18n="case1Sub">De 17 exécutions en échec consécutives à 99 % de succès</p></div>
+        <span class="where">Agent · MCP</span>
       </div>
       <div class="case-body" data-i18n="case1Body">
-        <div class="row"><span class="k">Contexte</span><span class="v">Un client stratégique dépend d'un workflow GCP orchestrant une dizaine de Cloud Functions (gen2) : consolidation des données, génération des visuels publicitaires et production des fichiers de feed pour plusieurs plateformes. 4 exécutions par jour, chaque run manqué retarde des campagnes en production.</span></div>
+        <div class="row"><span class="k">Contexte</span><span class="v">Un client de l'agence dépend d'un workflow GCP orchestrant une dizaine de Cloud Functions (gen2) : consolidation des données, génération des visuels publicitaires et production des fichiers de feed pour plusieurs plateformes. 4 exécutions par jour, chaque run manqué retarde des campagnes en production.</span></div>
         <div class="row"><span class="k">Problème</span><span class="v">Des incidents récurrents, diagnostiqués à la main : l'erreur remontée par le workflow n'est presque jamais la cause racine, et retrouver l'origine réelle dans les logs d'une dizaine de fonctions prenait jusqu'à une demi-journée par incident. Point critique mesuré : à la mise en production d'une évolution majeure du pipeline, 17 exécutions en échec consécutives, soit 5 jours sans aucune livraison.</span></div>
         <div class="row"><span class="k">Démarche</span><div class="v">
           <ol class="case-steps">
@@ -376,7 +380,7 @@
             <div class="case-stat"><div class="n">&lt; 1 €</div><div class="l">par mois : le coût suit la panne, pas le temps</div></div>
           </div>
         </div></div>
-        <div class="row"><span class="k">Portée</span><span class="v">Le dispositif a tourné sur un seul projet client pendant toute la période mesurée. L'agence a décidé de le généraliser à l'ensemble de ses projets.</span></div>
+        <div class="row"><span class="k">Portée</span><span class="v">Le dispositif a tourné sur un seul projet client pendant toute la période mesurée. Le même processus va être généralisé à d'autres projets (clients).</span></div>
         <div class="case-note">Détails anonymisés : le code et les données appartiennent à l'agence.</div>
       </div>
     </article>
@@ -471,11 +475,16 @@
   <!-- CONTACT -->
   <section id="contact" class="contact">
     <div class="sec-head"><span class="idx">06</span><h2>Contact</h2></div>
-    <p data-i18n="contactP">Envie d'échanger sur la data, les agents IA ou l'un de mes projets ? Le mail ou LinkedIn sont les meilleures portes d'entrée.</p>
-    <div class="links">
-      <a href="mailto:contact@amayas.dev">contact@amayas.dev</a>
-      <a href="https://www.linkedin.com/in/amayas-mhd" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/amayasmh" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="contact-grid">
+      <img class="contact-photo" src="avatar.webp" width="122" height="122" loading="lazy" alt="Amayas Mahmoudi, data engineer" />
+      <div>
+        <p data-i18n="contactP">Envie d'échanger sur la data, les agents IA ou l'un de mes projets ? Le mail ou LinkedIn sont les meilleures portes d'entrée.</p>
+        <div class="links">
+          <a href="mailto:contact@amayas.dev">contact@amayas.dev</a>
+          <a href="https://www.linkedin.com/in/amayas-mhd" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/amayasmh" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
     </div>
     <div class="langs" data-i18n="contactLangs">Langues : Français (natif) · Anglais (professionnel)</div>
   </section>
@@ -555,7 +564,8 @@
         <li>First hands-on experience with data modeling and integrating algorithmic components into business workflows.</li>`,
     casesH2: `Case studies`,
     case1Title: `Autonomous diagnostic agent on a critical pipeline`,
-    case1Body: `<div class="row"><span class="k">Context</span><span class="v">A strategic client relies on a GCP workflow orchestrating about ten Cloud Functions (gen2): data consolidation, ad visual generation and feed file production for several platforms. 4 runs a day, and every missed run delays live campaigns.</span></div>
+    case1Sub: `From 17 consecutive failed runs to 99% success`,
+    case1Body: `<div class="row"><span class="k">Context</span><span class="v">A client of the agency relies on a GCP workflow orchestrating about ten Cloud Functions (gen2): data consolidation, ad visual generation and feed file production for several platforms. 4 runs a day, and every missed run delays live campaigns.</span></div>
         <div class="row"><span class="k">Problem</span><span class="v">Recurring incidents, diagnosed by hand: the error surfaced by the workflow is almost never the root cause, and tracing the real origin through the logs of about ten functions took up to half a day per incident. Measured critical point: when a major evolution of the pipeline went live, 17 consecutive failed runs, meaning 5 days without a single delivery.</span></div>
         <div class="row"><span class="k">Approach</span><div class="v">
           <ol class="case-steps">
@@ -584,7 +594,7 @@
             <div class="case-stat"><div class="n">&lt; €1</div><div class="l">per month: cost follows failures, not time</div></div>
           </div>
         </div></div>
-        <div class="row"><span class="k">Scope</span><span class="v">The system ran on a single client project throughout the measured period. The agency has decided to roll it out across all of its projects.</span></div>
+        <div class="row"><span class="k">Scope</span><span class="v">The system ran on a single client project throughout the measured period. The same process will be rolled out to other projects (clients).</span></div>
         <div class="case-note">Details anonymized: code and data belong to the agency.</div>`,
     projH2: `Open source projects`,
     projAgentBody: `<div class="row"><span class="k">Goal</span><span class="v">This portfolio's conversational agent: the one answering you in the widget at the bottom right. A real LLM agent in production, that any visitor can test (and try to trick).</span></div>
