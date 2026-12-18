@@ -54,10 +54,10 @@
 
   /* ============ HERO : page de couverture ============ */
   /* Le hero est collé sous le header ; le contenu qui suit glisse par-dessus au scroll et le hero s'efface (JS). */
-  html { scroll-snap-type:y proximity; scroll-padding-top:64px; }
-  .hero-stage { position:relative; height:calc(100vh - 64px); height:calc(100svh - 64px); overflow:hidden; scroll-snap-align:start; }
+  html { scroll-padding-top:64px; }
+  .hero-stage { position:relative; height:calc(100vh - 64px); height:calc(100svh - 64px); overflow:hidden; }
   .hero { position:relative; height:100%; display:flex; flex-direction:column; justify-content:center; padding:24px 28px 72px; will-change:transform,opacity; }
-  .content { position:relative; scroll-snap-align:start; border-top:1px solid var(--line-soft); }
+  .content { position:relative; border-top:1px solid var(--line-soft); }
   .content > .wrap { padding-top:24px; }
   .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; }
   .hero .eyebrow { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:6px 13px; }
@@ -122,7 +122,8 @@
     .avatar-wrap { width:160px; height:160px; margin:-80px 0 0 -80px; }
     .code-card, .float-stat, .orb { display:none; }
     .hero-name { font-size:clamp(40px,11vw,60px); }
-    .hero p.lede, .hero-social, .hero-pills { display:none; }
+    .hero p.lede, .hero-social, .hero-pills, .eyebrow .loc { display:none; }
+    .hero .eyebrow { font-size:11px; letter-spacing:.1em; padding:5px 11px; }
     .hero .hey { margin-top:16px; }
     .hero-role { margin-bottom:22px; }
     .cta-row { padding-right:70px; }
@@ -346,7 +347,13 @@
   .chat-input button:hover { background:#ffc264; }
 
   @media (max-width:560px){
-    .chat-panel { right:16px; left:16px; width:auto; bottom:86px; }
+    /* Chat plein écran : au premier plan, le site figé derrière (chat-lock) */
+    .chat-panel { inset:0; width:100%; height:100vh; height:100dvh; border-radius:0; border:none; z-index:90; }
+    .chat-panel.open { animation:panelUp .25s ease; }
+    @keyframes panelUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+    .chat-head { padding:16px; padding-top:calc(16px + env(safe-area-inset-top)); }
+    .chat-input { padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
+    body.chat-lock .chat-fab, body.chat-lock .chat-teaser { display:none; }
     .chat-fab { right:16px; bottom:16px; }
     .chat-teaser { right:16px; bottom:84px; }
     /* Verrou de scroll compatible Safari iOS : on fige le body, le JS mémorise/restaure la position */
@@ -380,7 +387,7 @@
   <section class="hero wrap" id="hero">
     <div class="hero-grid">
       <div class="hero-text">
-        <span class="eyebrow" data-i18n="eyebrow"><span class="dot"></span>Data Engineer &amp; Agentic AI · Île-de-France</span>
+        <span class="eyebrow" data-i18n="eyebrow"><span class="dot"></span>Data Engineer &amp; Agentic AI<span class="loc"> · Île-de-France</span></span>
         <p class="hey" data-i18n="heroHey">Bonjour, je suis</p>
         <h1 class="hero-name">Amayas<br />Mahmoudi</h1>
         <p class="hero-role" data-i18n="heroH1">Je construis des systèmes fiables où les <em>agents IA</em> rencontrent la donnée d'entreprise.</p>
@@ -641,14 +648,18 @@
   window.addEventListener("resize", update);
   update();
 
-  /* Transition pleine page à la molette (desktop). Sur tactile, le scroll-snap CSS fait le travail. */
-  if (reduce) return;
   let animating = false;
   function go(y){
     animating = true;
-    window.scrollTo({ top:y, behavior:"smooth" });
+    window.scrollTo({ top:y, behavior: reduce ? "auto" : "smooth" });
     setTimeout(() => { animating = false; }, 800);
   }
+  /* Flèches : cible calculée au clic (fiable sur mobile, barre d'adresse comprise) */
+  const hint = document.querySelector(".scroll-hint");
+  if (hint) hint.addEventListener("click", (e) => { e.preventDefault(); go(H()); });
+
+  /* Transition pleine page à la molette (desktop). Sur tactile, défilement naturel. */
+  if (reduce) return;
   window.addEventListener("wheel", (e) => {
     if (document.body.classList.contains("chat-lock")) return;
     const y = window.scrollY, h = H();
@@ -701,7 +712,7 @@
     exp1More: `details`,
     exp2More: `details`,
     exp3More: `details`,
-    eyebrow: `<span class="dot"></span>Data Engineer &amp; Agentic AI · Paris region, France`,
+    eyebrow: `<span class="dot"></span>Data Engineer &amp; Agentic AI<span class="loc"> · Paris region, France</span>`,
     heroHey: `Hello, I'm`,
     heroH1: `I build reliable systems where <em>AI agents</em> meet enterprise data.`,
     heroLede: `Data engineer specializing in production-grade pipelines and cloud data warehouse modeling on GCP. Today, I deploy autonomous agents and MCP servers that connect Claude to workflows, SQL databases and internal tools, from ingestion all the way to production.`,
