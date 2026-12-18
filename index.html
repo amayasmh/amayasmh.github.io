@@ -19,15 +19,18 @@
     --ink:#EAF1F7; --muted:#8598A8; --faint:#5E7284; --signal:#F5B04C; --data:#5EC8D8;
     --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
     --maxw:1080px;
+    --grid:rgba(133,152,168,.045);
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body {
     margin:0; background:var(--bg); color:var(--ink); font-family:var(--body);
     font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
-    background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
-    background-size:48px 48px; background-position:-1px -1px;
   }
+  /* Grille de fond fixe : elle ne défile pas, seul le contenu bouge (calque fixe, compatible iOS) */
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:48px 48px; background-position:-1px -1px; }
   .wrap { max-width:var(--maxw); margin:0 auto; padding:0 28px; }
   a { color:var(--data); text-decoration:none; }
   a:hover { text-decoration:underline; text-underline-offset:3px; }
@@ -49,17 +52,90 @@
   .nav-links a:hover { color:var(--ink); text-decoration:none; }
   @media (max-width:680px){ .nav-links { display:none; } }
 
-  .hero { padding:84px 0 40px; }
-  .hero h1 { font-family:var(--display); font-weight:600; font-size:clamp(33px,5.6vw,58px); line-height:1.05; letter-spacing:-.02em; margin:22px 0 20px; max-width:16ch; }
-  .hero h1 em { font-style:normal; color:var(--signal); }
-  .hero p.lede { font-size:clamp(17px,2.2vw,20px); color:var(--muted); max-width:60ch; margin:0 0 30px; }
+  /* ============ HERO : page de couverture ============ */
+  /* Le hero est collé sous le header ; le contenu qui suit glisse par-dessus au scroll et le hero s'efface (JS). */
+  html { scroll-snap-type:y proximity; scroll-padding-top:64px; }
+  .hero-stage { position:relative; height:calc(100vh - 64px); height:calc(100svh - 64px); overflow:hidden; scroll-snap-align:start; }
+  .hero { position:relative; height:100%; display:flex; flex-direction:column; justify-content:center; padding:24px 28px 72px; will-change:transform,opacity; }
+  .content { position:relative; scroll-snap-align:start; border-top:1px solid var(--line-soft); }
+  .content > .wrap { padding-top:24px; }
+  .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; }
+  .hero .eyebrow { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:6px 13px; }
+  .hero .hey { font-family:var(--mono); color:var(--muted); font-size:15px; margin:26px 0 6px; }
+  .hero-name { font-family:var(--display); font-weight:700; font-size:clamp(50px,8vw,96px); line-height:.95; letter-spacing:-.03em; margin:0 0 18px; }
+  .hero-role { font-family:var(--display); font-weight:500; font-size:clamp(20px,2.6vw,26px); line-height:1.3; margin:0 0 14px; max-width:26ch; }
+  .hero-role em { font-style:normal; background:linear-gradient(90deg,var(--signal),var(--data)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.lede { font-size:16px; color:var(--muted); max-width:52ch; margin:0 0 22px; }
+  .hero-pills { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; }
+  .pill { font-family:var(--mono); font-size:12px; padding:5px 11px; border-radius:20px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); }
+  .pill.a { color:var(--signal); border-color:rgba(245,176,76,.45); }
+  .pill.d { color:var(--data); border-color:rgba(94,200,216,.45); }
   .cta-row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
   .btn { font-family:var(--mono); font-size:14px; padding:12px 20px; border-radius:8px; border:1px solid var(--signal); color:var(--bg); background:var(--signal); transition:transform .15s ease,background .15s ease; }
   .btn:hover { text-decoration:none; transform:translateY(-1px); background:#ffc264; }
   .btn.ghost { background:transparent; color:var(--ink); border-color:var(--line); }
   .btn.ghost:hover { border-color:var(--muted); background:var(--surface); }
+  .hero-social { margin-top:28px; font-family:var(--mono); font-size:12.5px; color:var(--faint); display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+  .hero-social a { color:var(--muted); }
+  .hero-social a:hover { color:var(--ink); }
 
-  .lineage { margin:46px 0 8px; }
+  .hero-visual { position:relative; height:470px; }
+  .glow { position:absolute; inset:-6% -10%; background:radial-gradient(ellipse at 50% 50%, rgba(245,176,76,.22) 0%, rgba(245,176,76,.12) 22%, rgba(94,200,216,.10) 42%, rgba(94,200,216,.03) 58%, transparent 70%); }
+  .avatar-wrap { position:absolute; left:50%; top:50%; width:270px; height:270px; margin:-135px 0 0 -135px; }
+  .avatar-wrap::before { content:""; position:absolute; inset:-5px; border-radius:50%; background:conic-gradient(from 0deg, var(--signal), var(--data), var(--surface-2), var(--signal)); animation:spin 14s linear infinite; }
+  .avatar-wrap::after { content:""; position:absolute; inset:-18px; border-radius:50%; border:1px dashed rgba(94,200,216,.35); animation:spin 40s linear infinite reverse; }
+  .avatar-wrap img { position:relative; width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:5px solid var(--bg); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .code-card, .float-stat { position:absolute; background:rgba(18,30,42,.94); border:1px solid var(--line); border-radius:12px; box-shadow:0 14px 40px rgba(0,0,0,.45); backdrop-filter:blur(6px); animation:floatY 6s ease-in-out infinite; }
+  .code-card { right:-44px; top:-14px; padding:12px 14px; }
+  .code-dots { display:flex; gap:5px; }
+  .code-dots i { width:9px; height:9px; border-radius:50%; background:#ff5f57; }
+  .code-dots i:nth-child(2){ background:#febc2e; } .code-dots i:nth-child(3){ background:#28c840; }
+  .code-card pre { margin:8px 0 0; font-family:var(--mono); font-size:11.5px; line-height:1.55; color:#c8d4de; }
+  .code-card .kw { color:var(--data); } .code-card .str { color:var(--signal); }
+  .float-stat { padding:12px 16px; animation-duration:7s; }
+  .float-stat b { display:block; font-family:var(--display); font-size:26px; font-weight:600; color:var(--signal); line-height:1; }
+  .float-stat b.txt { font-size:17px; letter-spacing:-.01em; white-space:nowrap; }
+  .float-stat span { font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.04em; }
+  .s1 { left:0; bottom:28px; animation-delay:-2s; }
+  .s2 { right:-28px; bottom:14px; animation-delay:-4s; }
+  .s3 { left:6px; top:48px; animation-delay:-1s; }
+  .orb { position:absolute; width:14px; height:14px; border-radius:4px; animation:floatY 5s ease-in-out infinite; }
+  .o1 { background:var(--signal); left:21%; top:34%; transform:rotate(20deg); }
+  .o2 { background:var(--data); right:20%; top:66%; transform:rotate(-15deg); animation-delay:-2.5s; }
+  .o3 { background:#8ba7c0; width:10px; height:10px; border-radius:50%; left:34%; bottom:12%; animation-delay:-1.2s; }
+  @keyframes floatY { 0%,100%{ translate:0 0; } 50%{ translate:0 -10px; } }
+
+  /* Indice de scroll : chevrons fantômes en cascade, sans fond ni bordure */
+  .scroll-hint { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; color:var(--signal); padding:8px 14px; }
+  .scroll-hint:hover { text-decoration:none; }
+  .scroll-hint svg { width:144px; height:30px; display:block; margin-top:-16px; opacity:0; filter:drop-shadow(0 0 6px rgba(245,176,76,.55)); animation:chev 2.2s ease-in-out infinite; }
+  .scroll-hint svg:nth-child(2) { animation-delay:.28s; }
+  .scroll-hint svg:nth-child(3) { animation-delay:.56s; }
+  @keyframes chev { 0%{ opacity:0; transform:translateY(-8px); } 35%{ opacity:.55; } 70%,100%{ opacity:0; transform:translateY(10px); } }
+
+  @media (max-width:900px){
+    .hero { padding:12px 28px 64px; justify-content:flex-start; overflow:hidden; }
+    .hero-grid { grid-template-columns:1fr; gap:16px; }
+    .hero-visual { order:-1; height:200px; }
+    .avatar-wrap { width:160px; height:160px; margin:-80px 0 0 -80px; }
+    .code-card, .float-stat, .orb { display:none; }
+    .hero-name { font-size:clamp(40px,11vw,60px); }
+    .hero p.lede, .hero-social, .hero-pills { display:none; }
+    .hero .hey { margin-top:16px; }
+    .hero-role { margin-bottom:22px; }
+    .cta-row { padding-right:70px; }
+  }
+  @media (max-height:700px) and (min-width:901px){
+    .hero-visual { height:380px; }
+    .avatar-wrap { width:220px; height:220px; margin:-110px 0 0 -110px; }
+    .hero p.lede { display:none; }
+  }
+
+  /* Schéma pipeline, juste sous le hero */
+  .lineage-sec { padding:0 0 24px; }
+  .lineage { margin:0; }
   .lineage svg { width:100%; height:auto; display:block; }
   .lineage .cap { font-family:var(--mono); font-size:11.5px; color:var(--faint); letter-spacing:.08em; margin-top:12px; }
   .node-box { fill:var(--surface); stroke:var(--line); stroke-width:1; }
@@ -68,7 +144,11 @@
   .node-sub { font-family:var(--mono); font-size:9.5px; fill:var(--faint); letter-spacing:.05em; }
   .edge { stroke:var(--line); stroke-width:1.4; fill:none; }
   .pulse { fill:var(--signal); }
-  @media (prefers-reduced-motion:reduce){ .pulse{display:none;} .eyebrow .dot{animation:none;} }
+  @media (prefers-reduced-motion:reduce){
+    .pulse{display:none;} .eyebrow .dot{animation:none;}
+    .avatar-wrap::before, .avatar-wrap::after, .code-card, .float-stat, .orb { animation:none; }
+    .scroll-hint svg { animation:none; opacity:.6; }
+  }
 
   section { padding:60px 0; }
   .sec-head { display:flex; align-items:baseline; gap:16px; margin-bottom:32px; }
@@ -162,8 +242,6 @@
   .cert .date { font-family:var(--mono); font-size:12px; color:var(--faint); }
 
   .contact-grid { display:flex; gap:30px; align-items:flex-start; }
-  .contact-photo { flex:0 0 auto; width:122px; height:122px; border-radius:14px; border:1px solid var(--line); object-fit:cover; display:block; }
-  @media (max-width:560px){ .contact-grid { flex-direction:column; gap:20px; } }
   .contact p { color:var(--muted); max-width:54ch; margin-top:0; }
   .contact .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
   .contact .links a { font-family:var(--mono); font-size:14px; border:1px solid var(--line); border-radius:8px; padding:11px 18px; color:var(--ink); }
@@ -297,18 +375,60 @@
   </div>
 </header>
 
+<!-- HERO : page de couverture, recouverte par le contenu au scroll -->
+<div class="hero-stage" id="top">
+  <section class="hero wrap" id="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow" data-i18n="eyebrow"><span class="dot"></span>Data Engineer &amp; Agentic AI · Île-de-France</span>
+        <p class="hey" data-i18n="heroHey">Bonjour, je suis</p>
+        <h1 class="hero-name">Amayas<br />Mahmoudi</h1>
+        <p class="hero-role" data-i18n="heroH1">Je construis des systèmes fiables où les <em>agents IA</em> rencontrent la donnée d'entreprise.</p>
+        <p class="lede" data-i18n="heroLede">Data engineer spécialisé dans l'industrialisation de pipelines et la modélisation d'entrepôts cloud sur GCP. Aujourd'hui, je déploie des agents autonomes et des serveurs MCP qui connectent Claude à des workflows, bases SQL et outils internes, de l'ingestion jusqu'à la production.</p>
+        <div class="hero-pills">
+          <span class="pill a">Python</span><span class="pill">SQL</span><span class="pill d">GCP</span><span class="pill">BigQuery</span><span class="pill a">dbt</span><span class="pill d">MCP</span><span class="pill">Claude</span><span class="pill">Google ADK</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" data-i18n="heroCta" href="#cases">Voir les études de cas</a>
+          <a class="btn ghost" data-i18n="heroCta2" href="#contact">Me contacter</a>
+        </div>
+        <div class="hero-social">
+          <span data-i18n="heroFollow">Me suivre :</span>
+          <a href="https://github.com/amayasmh" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/amayas-mhd" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="avatar-wrap"><img src="avatar.webp" width="270" height="270" alt="" /></div>
+        <div class="code-card">
+          <div class="code-dots"><i></i><i></i><i></i></div>
+          <pre><span class="kw">const</span> engineer = {
+  name:  <span class="str">"Amayas"</span>,
+  stack: [<span class="str">"GCP"</span>, <span class="str">"Python"</span>, <span class="str">"MCP"</span>],
+  ships: <span class="str">"to production"</span>
+};</pre>
+        </div>
+        <div class="float-stat s1"><b>4+</b><span data-i18n="stat1">ans d'expérience</span></div>
+        <div class="float-stat s2"><b class="txt">Data Engineer Associate</b><span data-i18n="stat2">certification DataCamp · 2025</span></div>
+        <div class="float-stat s3"><b class="txt" data-i18n="stat3b">Agent IA</b><span data-i18n="stat3">en production</span></div>
+        <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#content" aria-label="Voir la suite">
+      <svg viewBox="0 0 144 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l64 14 64-14"/></svg>
+      <svg viewBox="0 0 144 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l64 14 64-14"/></svg>
+      <svg viewBox="0 0 144 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l64 14 64-14"/></svg>
+    </a>
+  </section>
+</div>
+
+<div class="content" id="content">
 <main class="wrap">
 
-  <!-- HERO -->
-  <section class="hero">
-    <span class="eyebrow" data-i18n="eyebrow"><span class="dot"></span>Data Engineer &amp; Agentic AI · Île-de-France</span>
-    <h1 data-i18n="heroH1">Je construis des systèmes fiables où les <em>agents IA</em> rencontrent la donnée d'entreprise.</h1>
-    <p class="lede" data-i18n="heroLede">Data engineer spécialisé dans l'industrialisation de pipelines et la modélisation d'entrepôts cloud sur GCP. Aujourd'hui, je déploie des agents autonomes et des serveurs MCP qui connectent Claude à des workflows, bases SQL et outils internes, de l'ingestion jusqu'à la production.</p>
-    <div class="cta-row">
-      <a class="btn" data-i18n="heroCta" href="#experience">Voir l'expérience</a>
-      <a class="btn ghost" href="https://github.com/amayasmh" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-
+  <!-- SCHÉMA PIPELINE -->
+  <div class="lineage-sec">
     <div class="lineage" aria-hidden="true">
       <svg viewBox="0 0 1000 150" role="img">
         <path id="e1" class="edge" d="M170,58 C210,58 210,58 246,58" />
@@ -332,7 +452,7 @@
       </svg>
       <div class="cap" data-i18n="heroCap">// de la donnée brute à une action automatisée, avec un agent au bout de la chaîne</div>
     </div>
-  </section>
+  </div>
 
   <!-- PROFIL -->
   <section id="about" class="about">
@@ -476,7 +596,6 @@
   <section id="contact" class="contact">
     <div class="sec-head"><span class="idx">06</span><h2>Contact</h2></div>
     <div class="contact-grid">
-      <img class="contact-photo" src="avatar.webp" width="122" height="122" loading="lazy" alt="Amayas Mahmoudi, data engineer" />
       <div>
         <p data-i18n="contactP">Envie d'échanger sur la data, les agents IA ou l'un de mes projets ? Le mail ou LinkedIn sont les meilleures portes d'entrée.</p>
         <div class="links">
@@ -494,6 +613,51 @@
 <footer class="wrap">
   © <span id="yr"></span> Amayas Mahmoudi · Data Engineer &amp; Agentic AI.
 </footer>
+</div><!-- /content -->
+
+<script>
+/* Page de couverture : un geste de molette = transition complète vers le contenu (et retour).
+   Le hero remonte naturellement et s'estompe légèrement en partant. */
+(function(){
+  const hero = document.getElementById("hero");
+  const stage = document.getElementById("top");
+  const content = document.getElementById("content");
+  if (!hero || !stage || !content) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEADER = 64;
+  /* Position de scroll où le contenu arrive sous le header */
+  const H = () => Math.max(1, content.offsetTop - HEADER);
+
+  /* Légère profondeur : le hero remonte un peu plus lentement que la page, recule de 3 % et s'estompe */
+  let ticking = false;
+  function update(){
+    ticking = false;
+    const y = window.scrollY, h = H();
+    const p = Math.min(1, Math.max(0, y / h));
+    hero.style.opacity = String(1 - p * 0.85);
+    if (!reduce) hero.style.transform = "translate3d(0," + (y * 0.2) + "px,0) scale(" + (1 - p * 0.03) + ")";
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive:true });
+  window.addEventListener("resize", update);
+  update();
+
+  /* Transition pleine page à la molette (desktop). Sur tactile, le scroll-snap CSS fait le travail. */
+  if (reduce) return;
+  let animating = false;
+  function go(y){
+    animating = true;
+    window.scrollTo({ top:y, behavior:"smooth" });
+    setTimeout(() => { animating = false; }, 800);
+  }
+  window.addEventListener("wheel", (e) => {
+    if (document.body.classList.contains("chat-lock")) return;
+    const y = window.scrollY, h = H();
+    if (animating) { if (y < h + 2) e.preventDefault(); return; }
+    if (e.deltaY > 0 && y < h - 2) { e.preventDefault(); go(h); }
+    else if (e.deltaY < 0 && y > 0 && y <= h + 2) { e.preventDefault(); go(0); }
+  }, { passive:false });
+})();
+</script>
 
 <!-- ============ AGENT FAQ — widget ============ -->
 <div class="chat-teaser" id="chatTeaser" role="status">
@@ -538,9 +702,16 @@
     exp2More: `details`,
     exp3More: `details`,
     eyebrow: `<span class="dot"></span>Data Engineer &amp; Agentic AI · Paris region, France`,
+    heroHey: `Hello, I'm`,
     heroH1: `I build reliable systems where <em>AI agents</em> meet enterprise data.`,
     heroLede: `Data engineer specializing in production-grade pipelines and cloud data warehouse modeling on GCP. Today, I deploy autonomous agents and MCP servers that connect Claude to workflows, SQL databases and internal tools, from ingestion all the way to production.`,
-    heroCta: `View experience`,
+    heroCta: `View case studies`,
+    heroCta2: `Get in touch`,
+    heroFollow: `Follow me:`,
+    stat1: `years of experience`,
+    stat2: `DataCamp certification · 2025`,
+    stat3: `in production`,
+    stat3b: `AI Agent`,
     heroCap: `// from raw data to automated action, with an agent at the end of the chain`,
     aboutH2: `How I work`,
     aboutP1: `My rule of thumb: a system that isn't in production doesn't exist. I favor <strong>simple, tested, documented</strong> solutions (systematic CI/CD, verified data quality, controlled costs) over sophistication for its own sake.`,
@@ -727,7 +898,7 @@
       id:"formation",
       label:"Quelle formation a-t-il suivie ?",
       keywords:["formation","etude","diplome","master","mastere","licence","ecole","universite","universit","certification","toeic","anglais","education","degree","study","school","english"],
-      answer:"Il a un <b>Mastère Big Data & IA</b> (Sup De Vinci) et une <b>Licence Informatique</b> (Université Gustave Eiffel). Certifications : Google Cloud (Data Lakes & Data Warehouses, 2026) et DataCamp Data Engineer Associate (2025). Anglais : professionnel."
+      answer:"Il a un <b>Mastère Big Data & IA</b> (Sup De Vinci) et une <b>Licence Informatique</b> (Université Gustave Eiffel). Certification : DataCamp Data Engineer Associate (2025). Formation Google Cloud : Data Lakes & Data Warehouses (2026). Anglais : professionnel."
     },
     {
       id:"bot",
@@ -764,7 +935,7 @@
     },
     formation: {
       label: "What's his education?",
-      answer: "He holds a <b>Master's degree in Big Data & AI</b> (Sup De Vinci) and a <b>Bachelor's in Computer Science</b> (Université Gustave Eiffel). Certifications: Google Cloud (Data Lakes & Data Warehouses, 2026) and DataCamp Data Engineer Associate (2025). English: professional."
+      answer: "He holds a <b>Master's degree in Big Data & AI</b> (Sup De Vinci) and a <b>Bachelor's in Computer Science</b> (Université Gustave Eiffel). Certification: DataCamp Data Engineer Associate (2025). Google Cloud training: Data Lakes & Data Warehouses (2026). English: professional."
     },
     bot: {
       label: "Are you a real AI agent?",
