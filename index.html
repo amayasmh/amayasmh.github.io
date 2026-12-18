@@ -71,6 +71,7 @@
   .pill.a { color:var(--signal); border-color:rgba(245,176,76,.45); }
   .pill.d { color:var(--data); border-color:rgba(94,200,216,.45); }
   .cta-row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .btn .s { display:none; }
   .btn { font-family:var(--mono); font-size:14px; padding:12px 20px; border-radius:8px; border:1px solid var(--signal); color:var(--bg); background:var(--signal); transition:transform .15s ease,background .15s ease; }
   .btn:hover { text-decoration:none; transform:translateY(-1px); background:#ffc264; }
   .btn.ghost { background:transparent; color:var(--ink); border-color:var(--line); }
@@ -123,10 +124,14 @@
     .code-card, .float-stat, .orb { display:none; }
     .hero-name { font-size:clamp(40px,11vw,60px); }
     .hero p.lede, .hero-social, .hero-pills, .eyebrow .loc { display:none; }
-    .hero .eyebrow { font-size:11px; letter-spacing:.1em; padding:5px 11px; }
+    .hero .eyebrow { font-size:11px; letter-spacing:.1em; padding:5px 11px; display:flex; width:max-content; margin:0 auto; }
     .hero .hey { margin-top:16px; }
     .hero-role { margin-bottom:22px; }
-    .cta-row { padding-right:70px; }
+    .cta-row { gap:10px; padding-right:0; }
+    .cta-row .btn { font-size:12.5px; padding:10px 12px; white-space:nowrap; }
+  }
+  @media (max-width:375px){
+    .btn .l { display:none; } .btn .s { display:inline; }
   }
   @media (max-height:700px) and (min-width:901px){
     .hero-visual { height:380px; }
@@ -396,7 +401,7 @@
           <span class="pill a">Python</span><span class="pill">SQL</span><span class="pill d">GCP</span><span class="pill">BigQuery</span><span class="pill a">dbt</span><span class="pill d">MCP</span><span class="pill">Claude</span><span class="pill">Google ADK</span>
         </div>
         <div class="cta-row">
-          <a class="btn" data-i18n="heroCta" href="#cases">Voir les études de cas</a>
+          <a class="btn" data-i18n="heroCta" href="#cases"><span class="l">Voir les études de cas</span><span class="s">Études de cas</span></a>
           <a class="btn ghost" data-i18n="heroCta2" href="#contact">Me contacter</a>
         </div>
         <div class="hero-social">
@@ -716,7 +721,7 @@
     heroHey: `Hello, I'm`,
     heroH1: `I build reliable systems where <em>AI agents</em> meet enterprise data.`,
     heroLede: `Data engineer specializing in production-grade pipelines and cloud data warehouse modeling on GCP. Today, I deploy autonomous agents and MCP servers that connect Claude to workflows, SQL databases and internal tools, from ingestion all the way to production.`,
-    heroCta: `View case studies`,
+    heroCta: `<span class="l">View case studies</span><span class="s">Case studies</span>`,
     heroCta2: `Get in touch`,
     heroFollow: `Follow me:`,
     stat1: `years of experience`,
