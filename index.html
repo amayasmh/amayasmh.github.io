@@ -228,6 +228,7 @@
 
   /* Études de cas : posées sur le fond, seules les tuiles de chiffres sont encadrées */
   .case { margin-bottom:18px; }
+  .case + .case { margin-top:48px; padding-top:40px; border-top:1px solid var(--line-soft); }
   .case-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
   .case-top .num { font-family:var(--mono); color:var(--signal); font-size:13px; }
   .case-top h3 { font-family:var(--display); font-weight:600; font-size:clamp(22px,3vw,28px); letter-spacing:-.01em; margin:6px 0 0; }
@@ -239,10 +240,18 @@
   .case-stat { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px 12px; }
   .case-stat .n { font-family:var(--display); font-weight:600; font-size:28px; color:var(--signal); line-height:1.1; }
   .case-stat .l { font-family:var(--mono); font-size:12.5px; color:#A8B8C6; margin-top:5px; line-height:1.4; }
-  .case-body { padding:12px 0 0; }
+  .case-details { margin-top:18px; }
+  .case-details summary { cursor:pointer; font-family:var(--mono); font-size:12.5px; color:var(--data); list-style:none; display:inline-flex; align-items:center; gap:7px; user-select:none; }
+  .case-details summary::-webkit-details-marker { display:none; }
+  .case-details summary::before { content:"+"; color:var(--signal); font-size:14px; width:12px; }
+  .case-details[open] summary::before { content:"\2212"; }
+  .case-details summary:hover { color:var(--ink); }
+  .case-body { padding:4px 0 0; }
   .case-body .row { display:grid; grid-template-columns:140px 1fr; gap:4px 18px; padding:16px 0; }
   .case-body .k { font-family:var(--mono); font-size:12px; color:var(--faint); letter-spacing:.06em; text-transform:uppercase; padding-top:3px; }
   .case-body .v { color:#c8d4de; }
+  .case-list { margin:10px 0 0; padding-left:20px; }
+  .case-list li { margin:4px 0; }
   .case-note { font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-top:12px; }
   .case-schema { margin:6px 0 0; }
   .case-schema svg { width:100%; height:auto; display:block; }
@@ -564,7 +573,9 @@
           <div class="case-stat"><div class="n">&lt; 1 €</div><div class="l">par mois : le coût suit la panne, pas le temps</div></div>
         </div>
       </div>
-      <div class="case-body" data-i18n="case1Body">
+      <details class="case-details">
+        <summary data-i18n="case1More">Voir la démarche</summary>
+        <div class="case-body" data-i18n="case1Body">
         <div class="row"><span class="k">Contexte</span><span class="v">Un client de l'agence dépend d'un workflow GCP orchestrant une dizaine de Cloud Functions (gen2) : consolidation des données, génération des visuels publicitaires et production des fichiers de feed pour plusieurs plateformes. 4 exécutions par jour, chaque run manqué retarde des campagnes en production.</span></div>
         <div class="row"><span class="k">Problème</span><span class="v">Des incidents récurrents, diagnostiqués à la main : l'erreur remontée par le workflow n'est presque jamais la cause racine, et retrouver l'origine réelle dans les logs d'une dizaine de fonctions prenait jusqu'à une demi-journée par incident. Point critique mesuré : à la mise en production d'une évolution majeure du pipeline, 17 exécutions en échec consécutives, soit 5 jours sans aucune livraison.</span></div>
         <div class="row"><span class="k">Démarche</span><div class="v">
@@ -588,7 +599,59 @@
         </div></div>
         <div class="row"><span class="k">Portée</span><span class="v">Le dispositif a tourné sur un seul projet client pendant toute la période mesurée. Le même processus a depuis été généralisé à d'autres clients et services GCP.</span></div>
         <div class="case-note">Détails anonymisés : le code et les données appartiennent à l'agence.</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="case">
+      <div class="case-top">
+        <div><span class="num">C.02</span><h3 data-i18n="case2Title">Vérification des campagnes publicitaires avant lancement</h3><p class="sub" data-i18n="case2Sub">D'un contrôle manuel à un verdict en moins de 3 minutes</p></div>
+        <span class="where">MCP · Claude</span>
       </div>
+      <div class="case-stats-wrap" data-i18n="case2Stats">
+        <div class="case-stats-cap">Suivi BigQuery depuis la mise en production</div>
+        <div class="case-stats">
+          <div class="case-stat"><div class="n">41</div><div class="l">campagnes vérifiées</div></div>
+          <div class="case-stat"><div class="n">0</div><div class="l">erreur de setup passée en production</div></div>
+          <div class="case-stat"><div class="n">&lt; 3 min</div><div class="l">pour un verdict complet</div></div>
+          <div class="case-stat"><div class="n">10+</div><div class="l">utilisateurs côté trading</div></div>
+        </div>
+      </div>
+      <details class="case-details">
+        <summary data-i18n="case2More">Voir la démarche</summary>
+        <div class="case-body" data-i18n="case2Body">
+        <div class="row"><span class="k">Contexte</span><span class="v">Avant chaque lancement, les traders de l'agence comparent à la main le setup des campagnes sur la plateforme publicitaire au plan média validé avec le client : budgets, dates, ciblages, formats, des dizaines de lignes par campagne.</span></div>
+        <div class="row"><span class="k">Problème</span><span class="v">Un contrôle long, répétitif et faillible. Une erreur de setup qui passe se paie en budget mal dépensé et en crédibilité vis-à-vis du client. Et les règles de contrôle varient d'un client à l'autre, donc difficiles à figer dans un script.</span></div>
+        <div class="row"><span class="k">Démarche</span><div class="v">
+          <ol class="case-steps">
+            <li><b>Échanger avec les traders.</b> Avant d'écrire une ligne de code, observer leur contrôle manuel et comprendre ce qui compte vraiment : quels écarts bloquent un lancement, lesquels sont tolérés, et en quoi les règles diffèrent d'un client à l'autre.</li>
+            <li><b>Challenger le besoin.</b> La demande initiale tenait en un script de comparaison. Deux choix l'ont fait évoluer : sortir les règles métier du code pour les porter dans des skills modifiables sans redéploiement, et imposer la lecture seule sur la plateforme pour pouvoir itérer sans aucun risque sur les campagnes.</li>
+            <li><b>Déployer une première version.</b> Un prototype mis rapidement entre les mains des traders, puis la version industrialisée : serveur MCP branché à Claude dans un projet dédié, OAuth Google Workspace, Cloud Run scale-to-zero, liste blanche d'utilisateurs et de comptes, suivi d'usage dans BigQuery.</li>
+            <li><b>Tester, reboucler.</b> Les traders testent sur des cas réels et remontent leurs retours, traduits en skills et en correctifs : dates de diffusion lues au niveau de chaque publicité, colonnes des briefs lues par leur en-tête pour résister aux changements de format. Brancher un nouveau client se résume désormais à l'autoriser et à ajouter un skill.</li>
+          </ol>
+        </div></div>
+        <div class="row"><span class="k">Flux</span><div class="v">
+          <div class="case-schema" aria-hidden="true">
+            <svg viewBox="40 22 920 52" xmlns="http://www.w3.org/2000/svg">
+              <path class="edge" d="M220,48 L280,48" /><path class="edge" d="M430,48 L490,48" /><path class="edge" d="M690,48 L750,48" />
+              <g><rect class="node-box" x="40" y="24" width="180" height="48" rx="9"/><text class="node-label" x="58" y="46">plan média</text><text class="node-sub" x="58" y="60">validé client</text></g>
+              <g><rect class="node-box" x="280" y="24" width="150" height="48" rx="9"/><text class="node-label" x="298" y="46">claude</text><text class="node-sub" x="298" y="60">skill client</text></g>
+              <g><rect class="node-box hot" x="490" y="24" width="200" height="48" rx="9"/><text class="node-label" x="508" y="46">mcp</text><text class="node-sub" x="508" y="60">lecture plateforme</text></g>
+              <g><rect class="node-box" x="750" y="24" width="210" height="48" rx="9"/><text class="node-label" x="768" y="46">verdict</text><text class="node-sub" x="768" y="60">écarts listés</text></g>
+            </svg>
+            <div class="cap">// du plan média au verdict, sans ouvrir la plateforme</div>
+          </div>
+        </div></div>
+        <div class="row"><span class="k">Portée</span><div class="v">En production depuis juillet 2026 sur une première plateforme publicitaire, et en cours d'extension à d'autres plateformes.<br />Le même socle a ensuite servi à construire :
+          <ul class="case-list">
+            <li>deux agents de suivi des budgets en cours de campagne ;</li>
+            <li>un outil de création de campagnes ;</li>
+            <li>la première intégration agent à agent de l'agence.</li>
+          </ul>
+        </div></div>
+        <div class="case-note">Détails anonymisés : le code et les données appartiennent à l'agence.</div>
+        </div>
+      </details>
     </article>
   </section>
 
@@ -791,6 +854,8 @@
     exp1More: `details`,
     exp2More: `details`,
     exp3More: `details`,
+    case1More: `See the approach`,
+    case2More: `See the approach`,
     eyebrow: `<span class="dot"></span>Data Engineer &amp; Agentic AI<span class="loc"> · Paris region, France</span>`,
     heroHey: `Hello, I'm`,
     heroH1: `I build reliable systems where <em>AI agents</em> meet enterprise data.`,
@@ -862,6 +927,45 @@
           </div>
         </div></div>
         <div class="row"><span class="k">Scope</span><span class="v">The system ran on a single client project throughout the measured period. The same process has since been rolled out to other clients and GCP services.</span></div>
+        <div class="case-note">Details anonymized: code and data belong to the agency.</div>`,
+    case2Title: `Pre-launch verification of advertising campaigns`,
+    case2Sub: `From a manual check to a verdict in under 3 minutes`,
+    case2Stats: `<div class="case-stats-cap">BigQuery tracking since go-live</div>
+        <div class="case-stats">
+          <div class="case-stat"><div class="n">41</div><div class="l">campaigns verified</div></div>
+          <div class="case-stat"><div class="n">0</div><div class="l">setup errors shipped to production</div></div>
+          <div class="case-stat"><div class="n">&lt; 3 min</div><div class="l">for a complete verdict</div></div>
+          <div class="case-stat"><div class="n">10+</div><div class="l">users on the trading side</div></div>
+        </div>`,
+    case2Body: `<div class="row"><span class="k">Context</span><span class="v">Before every launch, the agency's traders manually compare the campaign setup on the advertising platform with the media plan validated with the client: budgets, dates, targeting, formats, dozens of lines per campaign.</span></div>
+        <div class="row"><span class="k">Problem</span><span class="v">A long, repetitive and fallible check. A setup error that slips through costs misspent budget and credibility with the client. And the control rules differ from one client to another, so they are hard to freeze in a script.</span></div>
+        <div class="row"><span class="k">Approach</span><div class="v">
+          <ol class="case-steps">
+            <li><b>Talk with the traders.</b> Before writing a line of code, watch their manual check and understand what really matters: which gaps block a launch, which are tolerated, and how the rules differ from one client to another.</li>
+            <li><b>Challenge the need.</b> The initial request was a comparison script. Two choices reshaped it: move the business rules out of the code into skills that can change without redeploying, and enforce read-only access to the platform so the tool could iterate with zero risk to campaigns.</li>
+            <li><b>Ship a first version.</b> A prototype quickly put in the traders' hands, then the industrialized version: an MCP server connected to Claude in a dedicated project, Google Workspace OAuth, scale-to-zero Cloud Run, user and account allowlist, usage tracking in BigQuery.</li>
+            <li><b>Test, iterate.</b> Traders test on real cases and send feedback, turned into skills and fixes: delivery dates read at the ad level, brief columns read by header name to survive format changes. Onboarding a new client now means allowing it and adding a skill.</li>
+          </ol>
+        </div></div>
+        <div class="row"><span class="k">Flow</span><div class="v">
+          <div class="case-schema" aria-hidden="true">
+            <svg viewBox="40 22 920 52" xmlns="http://www.w3.org/2000/svg">
+              <path class="edge" d="M220,48 L280,48" /><path class="edge" d="M430,48 L490,48" /><path class="edge" d="M690,48 L750,48" />
+              <g><rect class="node-box" x="40" y="24" width="180" height="48" rx="9"/><text class="node-label" x="58" y="46">media plan</text><text class="node-sub" x="58" y="60">client-approved</text></g>
+              <g><rect class="node-box" x="280" y="24" width="150" height="48" rx="9"/><text class="node-label" x="298" y="46">claude</text><text class="node-sub" x="298" y="60">client skill</text></g>
+              <g><rect class="node-box hot" x="490" y="24" width="200" height="48" rx="9"/><text class="node-label" x="508" y="46">mcp</text><text class="node-sub" x="508" y="60">platform read-only</text></g>
+              <g><rect class="node-box" x="750" y="24" width="210" height="48" rx="9"/><text class="node-label" x="768" y="46">verdict</text><text class="node-sub" x="768" y="60">gaps listed</text></g>
+            </svg>
+            <div class="cap">// from media plan to verdict, without opening the platform</div>
+          </div>
+        </div></div>
+        <div class="row"><span class="k">Scope</span><div class="v">In production since July 2026 on a first advertising platform, and being extended to other platforms.<br />The same foundation was then used to build:
+          <ul class="case-list">
+            <li>two in-flight budget monitoring agents;</li>
+            <li>a campaign creation tool;</li>
+            <li>the agency's first agent-to-agent integration.</li>
+          </ul>
+        </div></div>
         <div class="case-note">Details anonymized: code and data belong to the agency.</div>`,
     projH2: `Open source projects`,
     projAgentBody: `<div class="row"><span class="k">Goal</span><span class="v">This portfolio's conversational agent: the one answering you in the widget at the bottom right. A real LLM agent in production, that any visitor can test (and try to trick).</span></div>
@@ -968,9 +1072,9 @@
     },
     {
       id:"agentic",
-      label:"C'est quoi son travail sur les agents & MCP ?",
-      keywords:["mcp","agent","agentic","claude","anthropic","llm","ia","autonome","serveur","server","model","context","protocol"],
-      answer:"Il conçoit des <b>agents IA autonomes en Python</b> qui lancent et vérifient des campagnes publicitaires, et un <b>écosystème de serveurs MCP</b> qui connecte Claude (Anthropic) à des workflows, bases SQL et outils internes. Objectif : automatiser les diagnostics complexes et réduire drastiquement le risque d'erreur humaine."
+      label:"Qu'a-t-il construit avec les agents & MCP ?",
+      keywords:["mcp","agent","agentic","claude","anthropic","llm","ia","autonome","serveur","server","model","context","protocol","cas","etude","campagne","verification","diagnostic","case","study","campaign"],
+      answer:"Deux cas en production : un <b>agent de diagnostic autonome</b> sur un pipeline GCP critique (de 17 échecs consécutifs à 99 % de succès, diagnostic en moins de 5 minutes) et un <b>outil de vérification des campagnes publicitaires</b> avant lancement, serveur MCP branché à Claude (41 campagnes vérifiées, zéro erreur de setup en production). Le détail est dans la section <a href='#cases'>Études de cas</a>."
     },
     {
       id:"stack",
@@ -1014,8 +1118,8 @@
       answer: "Amayas has 4 years of experience in data engineering. Currently <b>Data Engineer & Agentic AI at Agence 79</b> (GCP/BigQuery pipelines, dbt, AI agents, MCP servers). Before that: <b>3.5 years at Orange Business</b>, building pipelines to predict fiber deployment lead times. Full details in the <a href='#experience'>Experience</a> section."
     },
     agentic: {
-      label: "What about his work on agents & MCP?",
-      answer: "He designs <b>autonomous AI agents in Python</b> that launch and verify advertising campaigns, and an <b>ecosystem of MCP servers</b> connecting Claude (Anthropic) to workflows, SQL databases and internal tools. The goal: automating complex diagnostics and drastically reducing the risk of human error."
+      label: "What has he built with agents & MCP?",
+      answer: "Two cases in production: an <b>autonomous diagnostic agent</b> on a critical GCP pipeline (from 17 consecutive failures to 99% success, diagnosis in under 5 minutes) and a <b>pre-launch verification tool for advertising campaigns</b>, an MCP server connected to Claude (41 campaigns verified, zero setup error in production). Full details in the <a href='#cases'>Case studies</a> section."
     },
     stack: {
       label: "What's his stack?",
