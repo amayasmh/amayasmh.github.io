@@ -58,18 +58,16 @@
   .hero-stage { position:relative; height:calc(100vh - 64px); height:calc(100svh - 64px); overflow:hidden; }
   .hero { position:relative; height:100%; display:flex; flex-direction:column; justify-content:center; padding:24px 28px 72px; will-change:transform,opacity; }
   .content { position:relative; border-top:1px solid var(--line-soft); }
-  .content > .wrap { padding-top:24px; }
+  .content > .wrap { padding-top:44px; }
   .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; }
+  .hero-top { position:absolute; top:28px; left:28px; right:28px; display:flex; justify-content:flex-start; }
   .hero .eyebrow { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:6px 13px; }
-  .hero .hey { font-family:var(--mono); color:var(--muted); font-size:15px; margin:26px 0 6px; }
-  .hero-name { font-family:var(--display); font-weight:700; font-size:clamp(50px,8vw,96px); line-height:.95; letter-spacing:-.03em; margin:0 0 18px; }
-  .hero-role { font-family:var(--display); font-weight:500; font-size:clamp(20px,2.6vw,26px); line-height:1.3; margin:0 0 14px; max-width:26ch; }
+  .hero-intro { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 12px; margin:0 0 18px; }
+  .hero .hey { font-family:var(--mono); color:var(--muted); font-size:15px; margin:0; }
+  .hero-name { font-family:var(--display); font-weight:600; font-size:clamp(22px,2.2vw,28px); line-height:1.1; letter-spacing:-.02em; margin:0; color:var(--ink); }
+  .hero-role { font-family:var(--display); font-weight:700; font-size:clamp(30px,4.3vw,50px); line-height:1.1; letter-spacing:-.025em; margin:0 0 20px; max-width:20ch; }
   .hero-role em { font-style:normal; background:linear-gradient(90deg,var(--signal),var(--data)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .hero p.lede { font-size:16px; color:var(--muted); max-width:52ch; margin:0 0 22px; }
-  .hero-pills { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; }
-  .pill { font-family:var(--mono); font-size:12px; padding:5px 11px; border-radius:20px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); }
-  .pill.a { color:var(--signal); border-color:rgba(245,176,76,.45); }
-  .pill.d { color:var(--data); border-color:rgba(94,200,216,.45); }
   .cta-row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
   .btn .s { display:none; }
   .btn { font-family:var(--mono); font-size:14px; padding:12px 20px; border-radius:8px; border:1px solid var(--signal); color:var(--bg); background:var(--signal); transition:transform .15s ease,background .15s ease; }
@@ -117,15 +115,19 @@
   @keyframes chev { 0%{ opacity:0; transform:translateY(-8px); } 35%{ opacity:.55; } 70%,100%{ opacity:0; transform:translateY(10px); } }
 
   @media (max-width:900px){
-    .hero { padding:12px 28px 64px; justify-content:flex-start; overflow:hidden; }
+    .hero { padding:52px 28px 64px; justify-content:flex-start; overflow:hidden; }
+    .hero-top { top:14px; }
     .hero-grid { grid-template-columns:1fr; gap:16px; }
     .hero-visual { order:-1; height:200px; }
     .avatar-wrap { width:160px; height:160px; margin:-80px 0 0 -80px; }
     .code-card, .float-stat, .orb { display:none; }
-    .hero-name { font-size:clamp(40px,11vw,60px); }
-    .hero p.lede, .hero-social, .hero-pills, .eyebrow .loc { display:none; }
-    .hero .eyebrow { font-size:11px; letter-spacing:.1em; padding:5px 11px; display:flex; width:max-content; margin:0 auto; }
-    .hero .hey { margin-top:16px; }
+    .hero-name { font-size:19px; }
+    .hero .hey { font-size:13.5px; }
+    .hero-intro { gap:0 8px; }
+    .hero-role { font-size:clamp(28px,7.6vw,36px); }
+    .hero p.lede, .hero-social, .eyebrow .loc { display:none; }
+    .hero .eyebrow { font-size:11px; letter-spacing:.1em; padding:5px 11px; }
+    .hero-intro { margin-bottom:12px; }
     .hero-role { margin-bottom:22px; }
     .cta-row { gap:10px; padding-right:0; }
     .cta-row .btn { font-size:12.5px; padding:10px 12px; white-space:nowrap; }
@@ -143,7 +145,7 @@
   .lineage-sec { padding:0 0 24px; }
   .lineage { margin:0; }
   .lineage svg { width:100%; height:auto; display:block; }
-  .lineage .cap { font-family:var(--mono); font-size:11.5px; color:var(--faint); letter-spacing:.08em; margin-top:12px; }
+  .lineage .cap { font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.06em; margin-top:6px; }
   .node-box { fill:var(--surface); stroke:var(--line); stroke-width:1; }
   .node-box.hot { stroke:var(--signal); }
   .node-label { font-family:var(--mono); font-size:12px; fill:var(--ink); }
@@ -161,8 +163,24 @@
   .sec-head .idx { font-family:var(--mono); font-size:13px; color:var(--signal); }
   .sec-head h2 { font-family:var(--display); font-weight:600; font-size:clamp(24px,4vw,34px); letter-spacing:-.01em; margin:0; }
 
-  .about p { max-width:64ch; color:#c8d4de; font-size:18px; }
+  .about-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:32px; align-items:center; }
+  .about p { max-width:60ch; color:#c8d4de; font-size:17px; margin:0; }
   .about strong { color:var(--ink); font-weight:600; }
+  .about .quote { font-family:var(--display); font-weight:600; font-size:clamp(24px,2.8vw,34px); line-height:1.2; letter-spacing:-.02em; color:var(--ink); margin:0 0 24px; }
+  .about .quote em { font-style:normal; color:var(--signal); }
+  .method svg { width:100%; max-width:760px; height:auto; display:block; margin:0 auto; overflow:visible; }
+  .m-ring { fill:none; stroke:var(--line); stroke-width:1; stroke-dasharray:3 6; }
+  .m-arc { fill:none; stroke:var(--signal); stroke-width:1.6; opacity:.85; }
+  .m-step circle { fill:var(--bg); stroke:var(--signal); stroke-width:2; }
+  .m-num { font-family:var(--mono); font-size:13px; fill:var(--signal); letter-spacing:.1em; }
+  .m-lab { font-family:var(--display); font-size:20px; font-weight:600; fill:var(--ink); }
+  .m-center { font-family:var(--display); font-size:21px; font-weight:600; fill:var(--ink); }
+  .m-center-sub { font-family:var(--mono); font-size:10.5px; fill:var(--faint); letter-spacing:.06em; }
+  @media (max-width:860px){
+    .about-grid { grid-template-columns:1fr; gap:36px; }
+    .method svg { max-width:100%; }
+    .m-lab { font-size:20px; }
+  }
 
   .stack-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
   @media (max-width:700px){ .stack-grid { grid-template-columns:1fr; } }
@@ -208,36 +226,43 @@
   .more-link { font-family:var(--mono); font-size:13px; }
   @media (max-width:560px){ .proj-body .row { grid-template-columns:1fr; gap:2px; } }
 
-  /* Études de cas */
-  .case { border:1px solid var(--line); border-radius:14px; background:var(--surface); overflow:hidden; margin-bottom:18px; }
-  .case-top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; border-bottom:1px solid var(--line-soft); }
+  /* Études de cas : posées sur le fond, seules les tuiles de chiffres sont encadrées */
+  .case { margin-bottom:18px; }
+  .case-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
   .case-top .num { font-family:var(--mono); color:var(--signal); font-size:13px; }
-  .case-top h3 { font-family:var(--display); font-weight:600; font-size:21px; margin:4px 0 0; }
-  .case-top .where { font-family:var(--mono); font-size:11px; color:var(--faint); border:1px solid var(--line); border-radius:20px; padding:4px 11px; white-space:nowrap; }
-  .case-top .sub { font-style:italic; font-size:15px; color:var(--muted); margin:6px 0 0; }
-  .case-body { padding:20px 24px 24px; }
-  .case-body .row { display:grid; grid-template-columns:92px 1fr; gap:4px 18px; padding:9px 0; border-bottom:1px dashed var(--line-soft); }
-  .case-body .row:last-of-type { border-bottom:none; }
-  .case-body .k { font-family:var(--mono); font-size:12px; color:var(--faint); letter-spacing:.06em; text-transform:uppercase; padding-top:2px; }
+  .case-top h3 { font-family:var(--display); font-weight:600; font-size:clamp(22px,3vw,28px); letter-spacing:-.01em; margin:6px 0 0; }
+  .case-top .where { font-family:var(--mono); font-size:11px; color:var(--faint); border:1px solid var(--line); border-radius:20px; padding:4px 11px; white-space:nowrap; margin-top:4px; }
+  .case-top .sub { font-style:italic; font-size:16px; color:var(--muted); margin:8px 0 0; }
+  .case-stats-wrap { margin:28px 0 8px; }
+  .case-stats-cap { font-family:var(--mono); font-size:11.5px; color:var(--faint); letter-spacing:.06em; margin-bottom:10px; }
+  .case-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .case-stat { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px 12px; }
+  .case-stat .n { font-family:var(--display); font-weight:600; font-size:28px; color:var(--signal); line-height:1.1; }
+  .case-stat .l { font-family:var(--mono); font-size:12.5px; color:#A8B8C6; margin-top:5px; line-height:1.4; }
+  .case-body { padding:12px 0 0; }
+  .case-body .row { display:grid; grid-template-columns:140px 1fr; gap:4px 18px; padding:16px 0; }
+  .case-body .k { font-family:var(--mono); font-size:12px; color:var(--faint); letter-spacing:.06em; text-transform:uppercase; padding-top:3px; }
   .case-body .v { color:#c8d4de; }
-  .case-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:18px 0 4px; }
-  .case-stat { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px 14px 12px; }
-  .case-stat .n { font-family:var(--display); font-weight:600; font-size:26px; color:var(--signal); line-height:1.1; }
-  .case-stat .l { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:6px; line-height:1.45; }
-  .case-note { font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-top:16px; }
-  .case-schema { margin:10px 0 4px; }
+  .case-note { font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-top:12px; }
+  .case-schema { margin:6px 0 0; }
   .case-schema svg { width:100%; height:auto; display:block; }
-  .case-schema .cap { font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.08em; margin-top:8px; }
-  .case-steps { list-style:none; counter-reset:cs; display:grid; grid-template-columns:1fr; gap:14px; margin:6px 0 4px; padding:0; }
-  .case-steps li { counter-increment:cs; position:relative; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px 18px 14px 54px; font-size:14px; line-height:1.55; }
-  .case-steps li::before { content:counter(cs); position:absolute; left:16px; top:16px; width:22px; height:22px; border-radius:50%; border:1px solid var(--signal); color:var(--signal); font-family:var(--mono); font-size:11.5px; display:flex; align-items:center; justify-content:center; }
-  .case-steps b { display:block; color:var(--ink); font-weight:600; font-family:var(--display); font-size:16px; margin-bottom:4px; }
+  .case-schema .node-label { font-size:13px; }
+  .case-schema .node-sub { font-size:10.5px; fill:var(--muted); }
+  .case-schema .edge { stroke:#2E4354; }
+  .case-schema .cap { font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.06em; margin-top:10px; }
+  /* Démarche : frise verticale, comme l'Expérience */
+  .case-steps { list-style:none; counter-reset:cs; margin:4px 0 0; padding:0; }
+  .case-steps li { counter-increment:cs; position:relative; padding:0 0 22px 34px; border-left:1px solid var(--line); font-size:15px; line-height:1.6; }
+  .case-steps li:last-child { border-left-color:transparent; padding-bottom:0; }
+  .case-steps li::before { content:counter(cs, decimal-leading-zero); position:absolute; left:-12px; top:2px; width:23px; height:23px; border-radius:50%; background:var(--bg); border:1px solid var(--signal); color:var(--signal); font-family:var(--mono); font-size:10.5px; display:flex; align-items:center; justify-content:center; }
+  .case-steps b { display:block; color:var(--ink); font-weight:600; font-family:var(--display); font-size:17px; margin-bottom:4px; }
   @media (max-width:820px){ .case-stats { grid-template-columns:repeat(2,1fr); } }
   @media (max-width:680px){
     .lineage svg, .case-schema svg { display:none; }
     .lineage .cap, .case-schema .cap { margin-top:0; }
+    .case-top { flex-direction:column; gap:10px; }
   }
-  @media (max-width:560px){ .case-body .row { grid-template-columns:1fr; gap:2px; } }
+  @media (max-width:560px){ .case-body .row { grid-template-columns:1fr; gap:6px; } }
 
   /* Certifications */
   .certs { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
@@ -390,16 +415,17 @@
 <!-- HERO : page de couverture, recouverte par le contenu au scroll -->
 <div class="hero-stage" id="top">
   <section class="hero wrap" id="hero">
+    <div class="hero-top">
+      <span class="eyebrow" data-i18n="eyebrow"><span class="dot"></span>Data Engineer &amp; Agentic AI<span class="loc"> · Île-de-France</span></span>
+    </div>
     <div class="hero-grid">
       <div class="hero-text">
-        <span class="eyebrow" data-i18n="eyebrow"><span class="dot"></span>Data Engineer &amp; Agentic AI<span class="loc"> · Île-de-France</span></span>
-        <p class="hey" data-i18n="heroHey">Bonjour, je suis</p>
-        <h1 class="hero-name">Amayas<br />Mahmoudi</h1>
-        <p class="hero-role" data-i18n="heroH1">Je construis des systèmes fiables où les <em>agents IA</em> rencontrent la donnée d'entreprise.</p>
-        <p class="lede" data-i18n="heroLede">Data engineer spécialisé dans l'industrialisation de pipelines et la modélisation d'entrepôts cloud sur GCP. Aujourd'hui, je déploie des agents autonomes et des serveurs MCP qui connectent Claude à des workflows, bases SQL et outils internes, de l'ingestion jusqu'à la production.</p>
-        <div class="hero-pills">
-          <span class="pill a">Python</span><span class="pill">SQL</span><span class="pill d">GCP</span><span class="pill">BigQuery</span><span class="pill a">dbt</span><span class="pill d">MCP</span><span class="pill">Claude</span><span class="pill">Google ADK</span>
+        <div class="hero-intro">
+          <p class="hey" data-i18n="heroHey">Bonjour, je suis</p>
+          <h1 class="hero-name">Amayas Mahmoudi</h1>
         </div>
+        <p class="hero-role" data-i18n="heroH1">Je construis des systèmes fiables où les <em>agents IA</em> rencontrent la donnée d'entreprise.</p>
+        <p class="lede" data-i18n="heroLede">Data engineer spécialisé dans le développement d'agents IA, l'industrialisation de pipelines et la modélisation d'entrepôts cloud sur GCP. Je travaille directement avec les équipes métiers, du cadrage du besoin jusqu'à l'adoption des solutions.</p>
         <div class="cta-row">
           <a class="btn" data-i18n="heroCta" href="#cases"><span class="l">Voir les études de cas</span><span class="s">Études de cas</span></a>
           <a class="btn ghost" data-i18n="heroCta2" href="#contact">Me contacter</a>
@@ -418,7 +444,8 @@
           <div class="code-dots"><i></i><i></i><i></i></div>
           <pre><span class="kw">const</span> engineer = {
   name:  <span class="str">"Amayas"</span>,
-  stack: [<span class="str">"GCP"</span>, <span class="str">"Python"</span>, <span class="str">"MCP"</span>],
+  stack: [<span class="str">"GCP"</span>, <span class="str">"BigQuery"</span>, <span class="str">"Python"</span>,
+          <span class="str">"MCP"</span>, <span class="str">"Google ADK"</span>],
   ships: <span class="str">"to production"</span>
 };</pre>
         </div>
@@ -442,7 +469,7 @@
   <!-- SCHÉMA PIPELINE -->
   <div class="lineage-sec">
     <div class="lineage" aria-hidden="true">
-      <svg viewBox="0 0 1000 150" role="img">
+      <svg viewBox="40 24 950 68" role="img">
         <path id="e1" class="edge" d="M170,58 C210,58 210,58 246,58" />
         <path id="e2" class="edge" d="M378,58 C420,58 420,58 456,58" />
         <path id="e3" class="edge" d="M588,58 C628,58 628,58 664,58" />
@@ -469,8 +496,54 @@
   <!-- PROFIL -->
   <section id="about" class="about">
     <div class="sec-head"><span class="idx">01</span><h2 data-i18n="aboutH2">Ma façon de travailler</h2></div>
-    <p data-i18n="aboutP1">Mon principe : un système qui n'est pas en production n'existe pas. Je privilégie les solutions <strong>simples, testées et documentées</strong> (CI/CD systématique, qualité de la donnée vérifiée, coûts maîtrisés) plutôt que la sophistication pour elle-même.</p>
-    <p style="margin-top:16px;" data-i18n="aboutP2">Et parce qu'un outil n'a de valeur que s'il est adopté, j'accompagne <strong>les équipes métiers</strong> au quotidien : documentation claire, formation, itérations à partir de leurs retours. La preuve la plus concrète de cette approche : l'agent IA de ce portfolio, en production dans le widget en bas à droite.</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="quote" data-i18n="aboutQuote">Un système qui n'est pas <em>en production</em> n'existe pas.</p>
+        <p data-i18n="aboutP1">Je privilégie les solutions <strong>simples, testées et documentées</strong> (CI/CD systématique, qualité de la donnée vérifiée, coûts maîtrisés) plutôt que la sophistication pour elle-même.</p>
+        <p style="margin-top:16px;" data-i18n="aboutP2">Et parce qu'un outil n'a de valeur que s'il est adopté, j'accompagne <strong>les équipes métiers</strong> au quotidien : documentation claire, formation, itérations à partir de leurs retours. La preuve la plus concrète de cette approche : l'agent IA de ce portfolio, en production dans le widget en bas à droite.</p>
+      </div>
+      <div class="method" role="img" aria-label="Ma méthode en quatre étapes : échanger, challenger le besoin, déployer une première version, tester et reboucler">
+        <svg viewBox="-130 14 720 396" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="mArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#F5B04C"/>
+            </marker>
+          </defs>
+          <circle class="m-ring" cx="210" cy="210" r="128"/>
+          <!-- 4 arcs horaires, avec un espace autour de chaque étape -->
+          <path class="m-arc" d="M 248 86 A 128 128 0 0 1 334 172" marker-end="url(#mArrow)"/>
+          <path class="m-arc" d="M 334 248 A 128 128 0 0 1 248 334" marker-end="url(#mArrow)"/>
+          <path class="m-arc" d="M 172 334 A 128 128 0 0 1 86 248" marker-end="url(#mArrow)"/>
+          <path class="m-arc" d="M 86 172 A 128 128 0 0 1 172 86" marker-end="url(#mArrow)"/>
+          <!-- étapes -->
+          <g class="m-step">
+            <circle cx="210" cy="82" r="5"/>
+            <text class="m-num" x="210" y="58" text-anchor="middle">01</text>
+            <text class="m-lab" x="210" y="36" text-anchor="middle" data-i18n="m1">Échanger avec le métier</text>
+          </g>
+          <g class="m-step">
+            <circle cx="338" cy="210" r="5"/>
+            <text class="m-num" x="356" y="216" text-anchor="start">02</text>
+            <text class="m-lab" x="384" y="217" text-anchor="start" data-i18n="m2">Challenger le besoin</text>
+          </g>
+          <g class="m-step">
+            <circle cx="210" cy="338" r="5"/>
+            <text class="m-num" x="210" y="368" text-anchor="middle">03</text>
+            <text class="m-lab" x="210" y="392" text-anchor="middle" data-i18n="m3">Déployer une première version</text>
+          </g>
+          <g class="m-step">
+            <circle cx="82" cy="210" r="5"/>
+            <text class="m-num" x="64" y="216" text-anchor="end">04</text>
+            <text class="m-lab" x="36" y="217" text-anchor="end" data-i18n="m4">Tester, reboucler</text>
+          </g>
+          <text class="m-center" x="210" y="206" text-anchor="middle" data-i18n="mCenter">ma méthode</text>
+          <text class="m-center-sub" x="210" y="226" text-anchor="middle" data-i18n="mCenterSub">// en boucle courte</text>
+          <circle class="pulse" r="4">
+            <animateMotion dur="12s" repeatCount="indefinite" path="M 210 82 A 128 128 0 1 1 209.9 82"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
   </section>
 
   <!-- ÉTUDES DE CAS -->
@@ -481,6 +554,15 @@
       <div class="case-top">
         <div><span class="num">C.01</span><h3 data-i18n="case1Title">Agent de diagnostic autonome sur un pipeline critique</h3><p class="sub" data-i18n="case1Sub">De 17 exécutions en échec consécutives à 99 % de succès</p></div>
         <span class="where">Agent · MCP</span>
+      </div>
+      <div class="case-stats-wrap" data-i18n="case1Stats">
+        <div class="case-stats-cap">Depuis la stabilisation, sur 2 mois et demi de production</div>
+        <div class="case-stats">
+          <div class="case-stat"><div class="n">99%</div><div class="l">de succès sur 303 exécutions</div></div>
+          <div class="case-stat"><div class="n">0</div><div class="l">échec consécutif : chaque incident résolu avant le run suivant</div></div>
+          <div class="case-stat"><div class="n">&lt; 5 min</div><div class="l">par diagnostic, contre une demi-journée à la main</div></div>
+          <div class="case-stat"><div class="n">&lt; 1 €</div><div class="l">par mois : le coût suit la panne, pas le temps</div></div>
+        </div>
       </div>
       <div class="case-body" data-i18n="case1Body">
         <div class="row"><span class="k">Contexte</span><span class="v">Un client de l'agence dépend d'un workflow GCP orchestrant une dizaine de Cloud Functions (gen2) : consolidation des données, génération des visuels publicitaires et production des fichiers de feed pour plusieurs plateformes. 4 exécutions par jour, chaque run manqué retarde des campagnes en production.</span></div>
@@ -494,7 +576,7 @@
         </div></div>
         <div class="row"><span class="k">Flux automatisé</span><div class="v">
           <div class="case-schema" aria-hidden="true">
-            <svg viewBox="0 0 1000 96" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="40 22 920 52" xmlns="http://www.w3.org/2000/svg">
               <path class="edge" d="M220,48 L280,48" /><path class="edge" d="M430,48 L490,48" /><path class="edge" d="M690,48 L750,48" />
               <g><rect class="node-box" x="40" y="24" width="180" height="48" rx="9"/><text class="node-label" x="58" y="46">échec</text><text class="node-sub" x="58" y="60">workflow · 4x/jour</text></g>
               <g><rect class="node-box" x="280" y="24" width="150" height="48" rx="9"/><text class="node-label" x="298" y="46">pub/sub</text><text class="node-sub" x="298" y="60">événement</text></g>
@@ -504,15 +586,7 @@
             <div class="cap">// de l'échec à l'alerte, cause racine identifiée, sans intervention humaine</div>
           </div>
         </div></div>
-        <div class="row"><span class="k">Résultats</span><div class="v">Depuis la stabilisation, sur 2 mois et demi de production :
-          <div class="case-stats">
-            <div class="case-stat"><div class="n">99%</div><div class="l">de succès sur 303 exécutions</div></div>
-            <div class="case-stat"><div class="n">0</div><div class="l">échec consécutif : chaque incident résolu avant le run suivant</div></div>
-            <div class="case-stat"><div class="n">&lt; 5 min</div><div class="l">par diagnostic, contre une demi-journée à la main</div></div>
-            <div class="case-stat"><div class="n">&lt; 1 €</div><div class="l">par mois : le coût suit la panne, pas le temps</div></div>
-          </div>
-        </div></div>
-        <div class="row"><span class="k">Portée</span><span class="v">Le dispositif a tourné sur un seul projet client pendant toute la période mesurée. Le même processus va être généralisé à d'autres projets (clients).</span></div>
+        <div class="row"><span class="k">Portée</span><span class="v">Le dispositif a tourné sur un seul projet client pendant toute la période mesurée. Le même processus a depuis été généralisé à d'autres clients et services GCP.</span></div>
         <div class="case-note">Détails anonymisés : le code et les données appartiennent à l'agence.</div>
       </div>
     </article>
@@ -720,7 +794,7 @@
     eyebrow: `<span class="dot"></span>Data Engineer &amp; Agentic AI<span class="loc"> · Paris region, France</span>`,
     heroHey: `Hello, I'm`,
     heroH1: `I build reliable systems where <em>AI agents</em> meet enterprise data.`,
-    heroLede: `Data engineer specializing in production-grade pipelines and cloud data warehouse modeling on GCP. Today, I deploy autonomous agents and MCP servers that connect Claude to workflows, SQL databases and internal tools, from ingestion all the way to production.`,
+    heroLede: `Data engineer specializing in AI agent development, production-grade pipelines and cloud data warehouse modeling on GCP. I work directly with business teams, from scoping the need to the adoption of the solution.`,
     heroCta: `<span class="l">View case studies</span><span class="s">Case studies</span>`,
     heroCta2: `Get in touch`,
     heroFollow: `Follow me:`,
@@ -730,7 +804,14 @@
     stat3b: `AI Agent`,
     heroCap: `// from raw data to automated action, with an agent at the end of the chain`,
     aboutH2: `How I work`,
-    aboutP1: `My rule of thumb: a system that isn't in production doesn't exist. I favor <strong>simple, tested, documented</strong> solutions (systematic CI/CD, verified data quality, controlled costs) over sophistication for its own sake.`,
+    aboutQuote: `A system that isn't <em>in production</em> doesn't exist.`,
+    aboutP1: `I favor <strong>simple, tested, documented</strong> solutions (systematic CI/CD, verified data quality, controlled costs) over sophistication for its own sake.`,
+    m1: `Talk with the business`,
+    m2: `Challenge the need`,
+    m3: `Ship a first version`,
+    m4: `Test, iterate`,
+    mCenter: `my method`,
+    mCenterSub: `// in short loops`,
     aboutP2: `And because a tool only matters if it gets adopted, I work with <strong>business teams</strong> day to day: clear documentation, training, iterating on their feedback. The most concrete proof of this approach: this portfolio's AI agent, live in the widget at the bottom right.`,
     stackProd: `In production · Agence 79`,
     stackTools: `Also in my toolbox`,
@@ -752,6 +833,13 @@
     casesH2: `Case studies`,
     case1Title: `Autonomous diagnostic agent on a critical pipeline`,
     case1Sub: `From 17 consecutive failed runs to 99% success`,
+    case1Stats: `<div class="case-stats-cap">Since stabilization, over 2.5 months in production</div>
+        <div class="case-stats">
+          <div class="case-stat"><div class="n">99%</div><div class="l">success rate over 303 runs</div></div>
+          <div class="case-stat"><div class="n">0</div><div class="l">consecutive failures: every incident resolved before the next run</div></div>
+          <div class="case-stat"><div class="n">&lt; 5 min</div><div class="l">per diagnosis, versus half a day by hand</div></div>
+          <div class="case-stat"><div class="n">&lt; €1</div><div class="l">per month: cost follows failures, not time</div></div>
+        </div>`,
     case1Body: `<div class="row"><span class="k">Context</span><span class="v">A client of the agency relies on a GCP workflow orchestrating about ten Cloud Functions (gen2): data consolidation, ad visual generation and feed file production for several platforms. 4 runs a day, and every missed run delays live campaigns.</span></div>
         <div class="row"><span class="k">Problem</span><span class="v">Recurring incidents, diagnosed by hand: the error surfaced by the workflow is almost never the root cause, and tracing the real origin through the logs of about ten functions took up to half a day per incident. Measured critical point: when a major evolution of the pipeline went live, 17 consecutive failed runs, meaning 5 days without a single delivery.</span></div>
         <div class="row"><span class="k">Approach</span><div class="v">
@@ -763,7 +851,7 @@
         </div></div>
         <div class="row"><span class="k">Automated flow</span><div class="v">
           <div class="case-schema" aria-hidden="true">
-            <svg viewBox="0 0 1000 96" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="40 22 920 52" xmlns="http://www.w3.org/2000/svg">
               <path class="edge" d="M220,48 L280,48" /><path class="edge" d="M430,48 L490,48" /><path class="edge" d="M690,48 L750,48" />
               <g><rect class="node-box" x="40" y="24" width="180" height="48" rx="9"/><text class="node-label" x="58" y="46">failure</text><text class="node-sub" x="58" y="60">workflow · 4x/day</text></g>
               <g><rect class="node-box" x="280" y="24" width="150" height="48" rx="9"/><text class="node-label" x="298" y="46">pub/sub</text><text class="node-sub" x="298" y="60">event-driven</text></g>
@@ -773,15 +861,7 @@
             <div class="cap">// from failure to alert, root cause identified, no human in the loop</div>
           </div>
         </div></div>
-        <div class="row"><span class="k">Results</span><div class="v">Since stabilization, over 2.5 months in production:
-          <div class="case-stats">
-            <div class="case-stat"><div class="n">99%</div><div class="l">success rate over 303 runs</div></div>
-            <div class="case-stat"><div class="n">0</div><div class="l">consecutive failures: every incident resolved before the next run</div></div>
-            <div class="case-stat"><div class="n">&lt; 5 min</div><div class="l">per diagnosis, versus half a day by hand</div></div>
-            <div class="case-stat"><div class="n">&lt; €1</div><div class="l">per month: cost follows failures, not time</div></div>
-          </div>
-        </div></div>
-        <div class="row"><span class="k">Scope</span><span class="v">The system ran on a single client project throughout the measured period. The same process will be rolled out to other projects (clients).</span></div>
+        <div class="row"><span class="k">Scope</span><span class="v">The system ran on a single client project throughout the measured period. The same process has since been rolled out to other clients and GCP services.</span></div>
         <div class="case-note">Details anonymized: code and data belong to the agency.</div>`,
     projH2: `Open source projects`,
     projAgentBody: `<div class="row"><span class="k">Goal</span><span class="v">This portfolio's conversational agent: the one answering you in the widget at the bottom right. A real LLM agent in production, that any visitor can test (and try to trick).</span></div>
